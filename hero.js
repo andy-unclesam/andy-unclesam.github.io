@@ -10,6 +10,7 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.remove('hero-intro'); return; }
   if (root.classList.contains('hero-fertig')) return;
   window.heroLaeuft = true;
+  try { sessionStorage.setItem('hero-gesehen', '1'); } catch (e) {}
 
   var buehne = hero.querySelector('.hero-buehne');
   var riese = hero.querySelector('.hero-riesenname');
