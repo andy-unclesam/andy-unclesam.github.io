@@ -107,3 +107,29 @@ h2 { font-weight: 600; font-size: 1.05rem; font-family: var(--sans); letter-spac
   .ueber { flex-direction: column; align-items: flex-start; }
   .portrait { width: 6.5rem; }
 }
+
+/* ───────── Scroll-Hero: Riesenname → Überschrift, Porträt vorn ─────────
+   Ohne JavaScript und bei „weniger Bewegung“ bleibt die schlichte Hero oben
+   (Riesenname und Porträt ausgeblendet). hero.js setzt html.hero-scroll. */
+.hero-buehne { display: contents; }
+.hero-inhalt { display: flex; flex-direction: column; align-items: center; }
+.hero-riesenname, .hero-portrait { display: none; }
+
+html.hero-scroll body { overflow-x: clip; }
+.hero-scroll .hero { display: block; height: 240vh; margin: 0 0 2rem; width: 100vw; margin-left: calc(50% - 50vw); position: relative; }
+.hero-scroll .hero-buehne { display: block; position: sticky; top: var(--kopf-h, 56px); height: calc(100vh - var(--kopf-h, 56px)); height: calc(100svh - var(--kopf-h, 56px)); overflow: hidden; }
+.hero-scroll .hero-inhalt { position: absolute; inset: 0; justify-content: center; padding: 0 1.25rem; z-index: 3; pointer-events: none; }
+.hero-scroll .hero-inhalt > * { pointer-events: auto; }
+.hero-scroll .hero-name span { white-space: nowrap; }
+.hero-scroll .hero-riesenname {
+  display: block; position: absolute; left: 0; top: 0; margin: 0; z-index: 1;
+  font-weight: 600; font-size: clamp(2rem, 4.6vw, 2.9rem); letter-spacing: -0.012em; line-height: 1.1;
+  white-space: nowrap; transform-origin: 0 0; will-change: transform;
+  color: color-mix(in srgb, var(--ink) var(--mix, 0%), var(--accent));
+}
+.hero-riesenname .z { display: inline-block; }
+.hero-scroll .hero-riesenname.rollt .z { animation: hero-rollen 0.9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 45ms + 150ms); }
+@keyframes hero-rollen { from { opacity: 0; transform: translateY(0.55em) rotateX(-75deg); } to { opacity: 1; transform: none; } }
+.hero-scroll .hero-portrait { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; height: min(90%, 118vw); aspect-ratio: 4 / 5; transform: translateX(-50%); will-change: transform, opacity; }
+.hero-scroll .hero-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.hero-scroll .hero-logo .h rect { transform-box: fill-box; transform-origin: 50% 100%; }
