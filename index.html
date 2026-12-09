@@ -56,6 +56,14 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="stil.css">
+<script>
+/* Intro-Hero vorbereiten, bevor etwas gezeichnet wird; ohne hero.js nach 1,5 s Endzustand */
+(function (r) {
+  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  r.classList.add('hero-intro');
+  setTimeout(function () { if (!window.heroLaeuft) r.classList.add('hero-fertig'); }, 1500);
+})(document.documentElement);
+</script>
 </head>
 <body>
 
