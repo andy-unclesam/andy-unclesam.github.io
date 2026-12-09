@@ -108,28 +108,34 @@ h2 { font-weight: 600; font-size: 1.05rem; font-family: var(--sans); letter-spac
   .portrait { width: 6.5rem; }
 }
 
-/* ───────── Scroll-Hero: Riesenname → Überschrift, Porträt vorn ─────────
-   Ohne JavaScript und bei „weniger Bewegung“ bleibt die schlichte Hero oben
-   (Riesenname und Porträt ausgeblendet). hero.js setzt html.hero-scroll. */
+/* ───────── Intro-Hero: Riesenname → Überschrift, Porträt vorn ─────────
+   Läuft einmal automatisch beim Laden (ca. 3 s), unabhängig vom Scrollen.
+   Ohne JavaScript und bei „weniger Bewegung“ bleibt die schlichte Hero
+   (Riesenname und Porträt ausgeblendet). hero.js setzt html.hero-intro. */
+.hero { margin: 2rem 0 2.2rem; }
+.hero-logo { width: clamp(84px, 13vw, 116px); margin-bottom: 0.9rem; }
 .hero-buehne { display: contents; }
 .hero-inhalt { display: flex; flex-direction: column; align-items: center; }
 .hero-riesenname, .hero-portrait { display: none; }
 
-html.hero-scroll body { overflow-x: clip; }
-.hero-scroll .hero { display: block; height: 240vh; margin: 0 0 2rem; width: 100vw; margin-left: calc(50% - 50vw); position: relative; }
-.hero-scroll .hero-buehne { display: block; position: sticky; top: var(--kopf-h, 56px); height: calc(100vh - var(--kopf-h, 56px)); height: calc(100svh - var(--kopf-h, 56px)); overflow: hidden; }
-.hero-scroll .hero-inhalt { position: absolute; inset: 0; justify-content: center; padding: 0 1.25rem; z-index: 3; pointer-events: none; }
-.hero-scroll .hero-inhalt > * { pointer-events: auto; }
-.hero-scroll .hero-name span { white-space: nowrap; }
-.hero-scroll .hero-riesenname {
-  display: block; position: absolute; left: 0; top: 0; margin: 0; z-index: 1;
+html.hero-intro body { overflow-x: clip; }
+.hero-intro .hero { display: block; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 0; padding: 0; }
+.hero-intro .hero-buehne { display: block; position: relative; overflow: hidden; padding: 2rem 1.25rem 0.4rem; }
+.hero-intro .hero-inhalt { position: relative; z-index: 3; }
+.hero-intro .hero-name span { white-space: nowrap; }
+.hero-intro .hero-riesenname {
+  display: block; position: absolute; left: 0; top: 0; margin: 0; z-index: 1; pointer-events: none;
   font-weight: 600; font-size: clamp(2rem, 4.6vw, 2.9rem); letter-spacing: -0.012em; line-height: 1.1;
-  white-space: nowrap; transform-origin: 0 0; will-change: transform;
+  white-space: nowrap; transform-origin: 0 0; will-change: transform, filter;
   color: color-mix(in srgb, var(--ink) var(--mix, 0%), var(--accent));
 }
 .hero-riesenname .z { display: inline-block; }
-.hero-scroll .hero-riesenname.rollt .z { animation: hero-rollen 0.9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 45ms + 150ms); }
-@keyframes hero-rollen { from { opacity: 0; transform: translateY(0.55em) rotateX(-75deg); } to { opacity: 1; transform: none; } }
-.hero-scroll .hero-portrait { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; height: min(90%, 118vw); aspect-ratio: 4 / 5; transform: translateX(-50%); will-change: transform, opacity; }
-.hero-scroll .hero-portrait img { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-.hero-scroll .hero-logo .h rect { transform-box: fill-box; transform-origin: 50% 100%; }
+.hero-intro .hero-riesenname.rollt .z { animation: hero-rollen 0.7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 30ms + 60ms); }
+@keyframes hero-rollen { from { opacity: 0; transform: translateY(0.7em) rotateX(-80deg) scale(0.9); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-intro .hero-portrait { display: block; position: absolute; left: 50%; bottom: 0; z-index: 2; height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%); will-change: transform, opacity; pointer-events: none; }
+.hero-intro .hero-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; --mv: linear-gradient(to bottom, #000 70%, transparent 97%); --mh: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%); -webkit-mask-image: var(--mv), var(--mh); -webkit-mask-composite: source-in; mask-image: var(--mv), var(--mh); mask-composite: intersect; }
+@media (max-width: 34rem) { .hero-intro .hero-portrait { height: 84%; } }
+.hero-intro .hero-logo .h rect { transform-box: fill-box; transform-origin: 50% 100%; }
+.hero-intro .hero-logo .h rect:nth-child(3) { transform-origin: 50% 50%; }
+.hero-intro.hero-fertig .hero-riesenname, .hero-intro.hero-fertig .hero-portrait { display: none; }
+.hero-intro:not(.hero-fertig) .hero-inhalt > * { opacity: 0; }
